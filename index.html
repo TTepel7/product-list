@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Составляйте списки покупок и отмечайте товары в магазине, даже без интернета.">
+  <title>Список покупок</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/catalog.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="frame bar">
+    <div class="brand"><span class="brand-icon" data-icon="bag"></span> Список покупок</div>
+    <div class="top-actions">
+      <button class="icon-button" data-action="history" data-icon="history" aria-label="История покупок" title="История покупок"></button>
+      <button class="icon-button" data-action="settings" data-icon="settings" aria-label="Настройки" title="Настройки"></button>
+    </div>
+  </div></header>
+  <main class="frame">
+    <div id="storage-warning" class="notice" role="alert" hidden>Не удалось сохранить данные на устройстве. Проверьте настройки браузера и свободное место.</div>
+    <div id="update" class="notice" hidden><span>Доступна новая версия приложения.</span><button data-action="update">Обновить</button></div>
+    <section id="build" aria-labelledby="build-title">
+      <div class="hero"><h1 id="build-title">Составить список</h1><p>Выберите товары из каталога, чтобы собрать список покупок.</p></div>
+      <div class="columns">
+        <div>
+          <div class="catalog-tools">
+            <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Найти товар" aria-label="Найти товар"></label>
+          </div>
+          <div class="section-head"><h2>Каталог</h2></div>
+          <div id="categories" class="categories"></div>
+        </div>
+        <aside id="draft" aria-label="Выбранные товары"></aside>
+      </div>
+    </section>
+    <section id="shop" aria-labelledby="shop-title" hidden>
+      <div class="hero"><h1 id="shop-title">Покупки</h1><p>Отмечайте товары по мере покупок.</p></div>
+      <div id="shop-content"></div>
+    </section>
+  </main>
+  <nav class="bottom" aria-label="Режим приложения"><div class="nav-inner">
+    <button data-action="build" aria-current="page"><span data-icon="list"></span>Составить список</button>
+    <button data-action="shop"><span data-icon="cart"></span>Покупки</button>
+  </div></nav>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Для работы приложения включите JavaScript.</noscript>
+</body>
+</html>
