@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = 'shopping-list-v5';
+const VERSION = 'shopping-list-v6';
 const PREFIX = 'shopping-list:' + self.registration.scope + ':';
 const CACHE = PREFIX + VERSION;
 const assets = [

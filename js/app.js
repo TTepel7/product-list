@@ -101,7 +101,7 @@ function renderCatalog() {
       const max = 10;
       return '<div class="tile-wrap' + (active ? ' has-slider' : '') + '"><button class="product tile' + (active ? ' selected' : '') +
         '" data-action="pick" data-id="' + esc(p.id) + '" aria-pressed="' + active + '">' +
-        (active ? '<span class="tile-check">' + icon('check') + '</span>' : '') +
+        '<span class="tile-check" aria-hidden="true">' + (active ? icon('check') : '') + '</span>' +
         productPhoto(p) + '<span class="tile-name">' +
         esc(p.name) + '</span></button>' +
         iconButton('favorite', starred ? 'Убрать из избранного' : 'В избранное', 'star', p.id,
@@ -142,7 +142,7 @@ function shoppingRows(items) {
     '<div class="shopping-tiles">' + members.map(item =>
       '<div class="tile-wrap shopping-tile"><button type="button" class="tile check-row' + (item.done ? ' done selected' : '') +
       '" data-action="toggle-done" data-id="' + esc(item.id) + '" aria-pressed="' + Boolean(item.done) +
-      '"><span class="checkbox">' + (item.done ? icon('check') : '') + '</span>' +
+      '"><span class="tile-check" aria-hidden="true">' + (item.done ? icon('check') : '') + '</span>' +
       productPhoto(item) + itemText(item) + '</button>' +
       '<div class="tile-tools">' +
       iconButton('shop-remove', 'Удалить ' + item.name, 'close', item.id) + '</div></div>'
